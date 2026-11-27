@@ -18,6 +18,9 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 COPY backend/requirements.txt ./backend/
 RUN pip install --no-cache-dir -r backend/requirements.txt
 
+# Create necessary directories
+RUN mkdir -p /app/backend/storage /app/storage /app/sample_data
+
 COPY backend/ ./backend/
 COPY sample_data/ ./sample_data/
 COPY --from=frontend-builder /app/frontend/dist /app/frontend/dist
